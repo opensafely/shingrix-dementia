@@ -28,3 +28,35 @@ actions:
       moderately_sensitive:
         csv: output/shingrix/coverage/*.csv
         png: output/shingrix/coverage/*.png
+
+  ## Process dataset 
+
+  process_shingrix:
+    run: r:v2 analysis/shingrix/0_shingrix_processing.R
+    needs:
+    - generate_dataset_shingrix_main 
+    outputs:
+      highly_sensitive:
+        processed_data: output/shingrix/processed/dataset_processed_shingrix_*.arrow
+
+    ## Flow chart 
+
+  flow_chart_shingrix:
+    run: r:v2 analysis/shingrix/1_shingrix_flow_chart.R
+    needs:
+    - process_shingrix
+    outputs:
+      moderately_sensitive:
+        flow_chart: output/shingrix/processed/flow_chart_shingrix_*.csv
+
+  ## Descriptives 
+
+  descriptive_analysis_shingrix_main:
+    run: r:v2 analysis/shingrix/2_shingrix_descriptives.R main
+    needs:
+    - process_shingrix
+    outputs:
+      moderately_sensitive:
+        txt: output/shingrix/descriptives/main/*.txt
+        csv: output/shingrix/descriptives/main/*.csv
+        png: output/shingrix/descriptives/main/*.png
