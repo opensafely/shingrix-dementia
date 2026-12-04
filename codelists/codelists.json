@@ -144,12 +144,6 @@
       "downloaded_at": "2026-05-28 16:38:28.108715Z",
       "sha": "d95a2f826299563aa57f6fa99009e6e13a65151b"
     },
-    "opensafely-ischaemic-heart-disease.csv": {
-      "id": "opensafely/ischaemic-heart-disease/10a53b71",
-      "url": "https://www.opencodelists.org/codelist/opensafely/ischaemic-heart-disease/10a53b71/",
-      "downloaded_at": "2026-05-29 09:58:02.510880Z",
-      "sha": "ffc00dbf1ba6852e23130689247ae117cb691206"
-    },
     "nhsd-primary-care-domain-refsets-copd_cod.csv": {
       "id": "nhsd-primary-care-domain-refsets/copd_cod/20260630",
       "url": "https://www.opencodelists.org/codelist/nhsd-primary-care-domain-refsets/copd_cod/20260630/",
@@ -161,12 +155,6 @@
       "url": "https://www.opencodelists.org/codelist/nhsd-primary-care-domain-refsets/dmtype2_cod/20260630/",
       "downloaded_at": "2026-09-03 14:48:53.243949+00:00Z",
       "sha": "9ae4e751ad57000010c2aa0122b778a2d1b6c6ba"
-    },
-    "reducehf-type-2-diabetes-icd10.csv": {
-      "id": "reducehf/type-2-diabetes-icd10/53c432c4",
-      "url": "https://www.opencodelists.org/codelist/reducehf/type-2-diabetes-icd10/53c432c4/",
-      "downloaded_at": "2026-09-03 14:48:53.365222+00:00Z",
-      "sha": "44b8f1f210c8af12a54d56a5ad2399849090e7af"
     },
     "nhsd-primary-care-domain-refsets-hyp_cod.csv": {
       "id": "nhsd-primary-care-domain-refsets/hyp_cod/20250912",
@@ -341,6 +329,114 @@
       "url": "https://www.opencodelists.org/codelist/opensafely/incident-dementia-based-on-charlson/64419ca5/",
       "downloaded_at": "2026-10-14 18:50:47.006557+00:00Z",
       "sha": "02ae533280a728b85387dda4ab661577e87d5d81"
+    },
+    "bristol-copd.csv": {
+      "id": "bristol/copd/0031c5f4",
+      "url": "https://www.opencodelists.org/codelist/bristol/copd/0031c5f4/",
+      "downloaded_at": "2026-12-02 12:52:56.506957+00:00Z",
+      "sha": "a22188470aba78989a9b8133adc5b9b89a5df090"
+    },
+    "reducehf-type-2-diabetes-icd10.csv": {
+      "id": "reducehf/type-2-diabetes-icd10/53c432c4",
+      "url": "https://www.opencodelists.org/codelist/reducehf/type-2-diabetes-icd10/53c432c4/",
+      "downloaded_at": "2026-09-03 14:48:53.365222+00:00Z",
+      "sha": "44b8f1f210c8af12a54d56a5ad2399849090e7af"
+    },
+    "reducehf-hypertension-icd10.csv": {
+      "id": "reducehf/hypertension-icd10/6834d99c",
+      "url": "https://www.opencodelists.org/codelist/reducehf/hypertension-icd10/6834d99c/",
+      "downloaded_at": "2026-12-02 12:52:56.741564+00:00Z",
+      "sha": "56d8f08dde92ca53786ff87fc4515495ee29bc23"
+    },
+    "opensafely-lower-respiratory-tract-infection-icd10.csv": {
+      "id": "opensafely/lower-respiratory-tract-infection-icd10/3e71b434",
+      "url": "https://www.opencodelists.org/codelist/opensafely/lower-respiratory-tract-infection-icd10/3e71b434/",
+      "downloaded_at": "2026-12-02 12:52:56.876928+00:00Z",
+      "sha": "ff0ef04341679919528d8fff9693b794853574ad"
+    },
+    "reducehf-heart-failure-secondary-care.csv": {
+      "id": "reducehf/heart-failure-secondary-care/64d82c75",
+      "url": "https://www.opencodelists.org/codelist/reducehf/heart-failure-secondary-care/64d82c75/",
+      "downloaded_at": "2026-12-02 12:52:56.975931+00:00Z",
+      "sha": "eaab30231bc84903cad49566bdd4bbc6b01c5ab8"
+    },
+    "user-markdrussell-rheumatoid-arthritis-secondary-care.csv": {
+      "id": "user/markdrussell/rheumatoid-arthritis-secondary-care/245780e9",
+      "url": "https://www.opencodelists.org/codelist/user/markdrussell/rheumatoid-arthritis-secondary-care/245780e9/",
+      "downloaded_at": "2026-12-02 12:52:57.105906+00:00Z",
+      "sha": "d074444b6ba473ff132e2b8e00ee3c9ec61dc138"
+    },
+    "openpregnosis-epilepsy-icd10-codes.csv": {
+      "id": "openpregnosis/epilepsy-icd10-codes/503878ac",
+      "url": "https://www.opencodelists.org/codelist/openpregnosis/epilepsy-icd10-codes/503878ac/",
+      "downloaded_at": "2026-12-02 12:52:57.274485+00:00Z",
+      "sha": "702d799ec28251e513b31bc5ef9f0f61cf70988f"
+    },
+    "user-markdrussell-osteoporosis-secondary-care.csv": {
+      "id": "user/markdrussell/osteoporosis-secondary-care/4b4cc232",
+      "url": "https://www.opencodelists.org/codelist/user/markdrussell/osteoporosis-secondary-care/4b4cc232/",
+      "downloaded_at": "2026-12-02 12:52:57.402873+00:00Z",
+      "sha": "59c0f94efafd3ca5a136b9586995262a3d74d508"
+    },
+    "user-chriswood-cognitive-impairment-icd-10.csv": {
+      "id": "user/chriswood/cognitive-impairment-icd-10/51b39937",
+      "url": "https://www.opencodelists.org/codelist/user/chriswood/cognitive-impairment-icd-10/51b39937/",
+      "downloaded_at": "2026-12-02 12:52:57.551644+00:00Z",
+      "sha": "dfbb982dca88550a212fccf438194ab38f11f0cc"
+    },
+    "opensafely-coronary-heart-disease-icd-10.csv": {
+      "id": "opensafely/coronary-heart-disease-icd-10/6e9b253a",
+      "url": "https://www.opencodelists.org/codelist/opensafely/coronary-heart-disease-icd-10/6e9b253a/",
+      "downloaded_at": "2026-12-02 12:52:57.687288+00:00Z",
+      "sha": "af949476f9047cda3a9b849caa6bb593d5487784"
+    },
+    "opensafely-transient-ischaemic-attack-tia-icd-10.csv": {
+      "id": "opensafely/transient-ischaemic-attack-tia-icd-10/0d10185c",
+      "url": "https://www.opencodelists.org/codelist/opensafely/transient-ischaemic-attack-tia-icd-10/0d10185c/",
+      "downloaded_at": "2026-12-02 12:52:57.834515+00:00Z",
+      "sha": "017c200e3349037c54a181846b1d2fd8782c9246"
+    },
+    "opensafely-stroke-excluding-tia-icd10-new.csv": {
+      "id": "opensafely/stroke-excluding-tia-icd10-new/11b84db6",
+      "url": "https://www.opencodelists.org/codelist/opensafely/stroke-excluding-tia-icd10-new/11b84db6/",
+      "downloaded_at": "2026-12-02 12:52:57.969087+00:00Z",
+      "sha": "bf66135ca3b34ae1ce4bc5471aee6ec087f2a9bf"
+    },
+    "opensafely-peripheral-arterial-disease-icd-10.csv": {
+      "id": "opensafely/peripheral-arterial-disease-icd-10/043124eb",
+      "url": "https://www.opencodelists.org/codelist/opensafely/peripheral-arterial-disease-icd-10/043124eb/",
+      "downloaded_at": "2026-12-02 12:52:58.137961+00:00Z",
+      "sha": "f464d9fbf54e3bf6e4e36a8e00b659893814a556"
+    },
+    "opensafely-obesity-icd-10.csv": {
+      "id": "opensafely/obesity-icd-10/177c72eb",
+      "url": "https://www.opencodelists.org/codelist/opensafely/obesity-icd-10/177c72eb/",
+      "downloaded_at": "2026-12-02 12:52:58.256273+00:00Z",
+      "sha": "41fa5861af7ce1434c7f9373d91212f64da5bdc9"
+    },
+    "opensafely-severe-mental-illness-icd-10.csv": {
+      "id": "opensafely/severe-mental-illness-icd-10/3c7c3ed0",
+      "url": "https://www.opencodelists.org/codelist/opensafely/severe-mental-illness-icd-10/3c7c3ed0/",
+      "downloaded_at": "2026-12-02 12:52:58.350040+00:00Z",
+      "sha": "6d0aa288ee8aedd1742b2e97ecea540dfb3ffa68"
+    },
+    "opensafely-hypothyroidism-icd-10.csv": {
+      "id": "opensafely/hypothyroidism-icd-10/1d409820",
+      "url": "https://www.opencodelists.org/codelist/opensafely/hypothyroidism-icd-10/1d409820/",
+      "downloaded_at": "2026-12-02 12:52:58.458011+00:00Z",
+      "sha": "c6d7df3ca1a158eb2d601bb7abdc0b0b938ae939"
+    },
+    "opensafely-depression-icd-10.csv": {
+      "id": "opensafely/depression-icd-10/5ff80c94",
+      "url": "https://www.opencodelists.org/codelist/opensafely/depression-icd-10/5ff80c94/",
+      "downloaded_at": "2026-12-02 12:52:58.569316+00:00Z",
+      "sha": "15e5ae8a5dfa69a43ac0e58b4af985ab445c2d77"
+    },
+    "opensafely-chronic-kidney-disease-icd10.csv": {
+      "id": "opensafely/chronic-kidney-disease-icd10/256240ff",
+      "url": "https://www.opencodelists.org/codelist/opensafely/chronic-kidney-disease-icd10/256240ff/",
+      "downloaded_at": "2026-12-02 12:52:58.666263+00:00Z",
+      "sha": "3b1e55d4d5a13b9663b53fe50203090b211a3e20"
     }
   }
 }
