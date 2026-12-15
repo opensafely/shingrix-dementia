@@ -11,7 +11,7 @@ actions:
 
   generate_dataset_shingrix_2023:
     run: ehrql:v1 generate-dataset analysis/dataset_definition.py --output output/shingrix/dataset_shingrix_2023.arrow
-      --dummy-data-file analysis/dummy_data/dummy_dataset_shingrix.arrow -- --threshold_date
+      --dummy-data-file analysis/dummy_data/dummy_dataset_shingrix_2023.arrow -- --threshold_date
       2023-09-01 --min_dob 1948-09-01 --max_dob 1968-09-01 --vaccine_name shingrix
     outputs:
       highly_sensitive:
@@ -189,14 +189,14 @@ actions:
       moderately_sensitive:
         results: output/shingrix/results/rd_results_2023_fixed_bw_aged63_68.csv
 
-  rd_analysis_2023_fixed_bw_aged_64_67:
-    run: r:v3 analysis/shingrix/5_shingrix_rd_analysis.R 2023 aged64_67 fixed_bw_aged_64_67
+  rd_analysis_2023_fixed_bw_aged64_67:
+    run: r:v3 analysis/shingrix/5_shingrix_rd_analysis.R 2023 aged64_67 fixed_bw_aged64_67
     needs:
     - rd_populations_2023_aged64_67
     - rd_msebw_shingrix
     outputs:
       moderately_sensitive:
-        results: output/shingrix/results/rd_results_2023_fixed_bw_aged_64_67.csv
+        results: output/shingrix/results/rd_results_2023_fixed_bw_aged64_67.csv
 
   rd_analysis_2023_primary:
     run: r:v3 analysis/shingrix/5_shingrix_rd_analysis.R 2023 general primary
@@ -290,7 +290,7 @@ actions:
     - rd_analysis_2023_alt_polynomial
     - rd_analysis_2023_annual_fup
     - rd_analysis_2023_fixed_bw_aged63_68
-    - rd_analysis_2023_fixed_bw_aged_64_67
+    - rd_analysis_2023_fixed_bw_aged64_67
     - rd_analysis_2023_primary
     - rd_analysis_2023_reduced_excl
     - rd_analysis_2023_sub_cogimp_no

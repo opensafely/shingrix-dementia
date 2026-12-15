@@ -40,7 +40,7 @@ runif_censored_date <- function(n, min_date, max_date, observed_rate){
   return(censored_date)
 }
 
-threshold_dates <- c("2013-09-01", "2010-09-01", "2016-09-01")
+threshold_dates <- c("2023-09-01")
 
 # set seed
 set.seed(40)
@@ -238,7 +238,7 @@ for (d in threshold_dates) {
   write_feather(
     sim_dat,
     sink = here(
-      output_dir,"dummy_dataset_shingrix.arrow"
+      output_dir,"dummy_dataset_shingrix_2023.arrow"
     )
   )
 }
