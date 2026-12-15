@@ -8,11 +8,11 @@ library("lubridate")
 
 # Specify command-line arguments ----
 args <- commandArgs(trailingOnly = TRUE)
-if (length(args) == 0) {
-  threshold_year_arg <- args[[1]]
-  population_arg <- args[[2]]
-  analysis_group_arg <- args[[3]]
-}
+
+threshold_year_arg <- args[[1]]
+population_arg <- args[[2]]
+analysis_group_arg <- args[[3]]
+
 
 # Specify parameters ----
 vaccine_name <- "shingrix"
@@ -45,7 +45,6 @@ assert_choice(
   c(
     "general",
     "reduced_excl",
-    "index_sens",
     "aged64_67",
     "aged63_68",
     "women",
@@ -66,7 +65,6 @@ assert_choice(
     "alt_polynomial",
     "annual_fup",
     "reduced_excl",
-    "index_sens",
     "fixed_bw_aged64_67",
     "fixed_bw_aged63_68",
     "sub_sex_women",
@@ -158,17 +156,11 @@ for (i in seq_len(nrow(analyses))) {
     format = "%d-%m-%Y"
   )
 
-  index <- if (analyses$analysis_group[i] == "index_sens") {
-    as.Date(
-      paste0("01-09-", analyses$threshold_year[i] + 1),
-      format = "%d-%m-%Y"
-    )
-  } else {
-    as.Date(
+  index <- as.Date(
       paste0("01-03-", analyses$threshold_year[i] + 1),
       format = "%d-%m-%Y"
     )
-  }
+  
 
   ## Define end date ----
   if (!is.na(analyses$end_date_years[i])) {

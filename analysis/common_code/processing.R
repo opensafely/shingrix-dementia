@@ -202,32 +202,13 @@ processing <- function(threshold_date, index_date, vaccine_name, threshold_year)
         FALSE
       ),
 
-      # later index period - note that the standard index date is 
-      #  threshold + 5 months, adding on an additional 7 months to make one year
-      dementia_exclude_bw_threshold_index_sens = coalesce(
-        (dementia_exclude_first_date_ever > threshold_date &
-          dementia_exclude_first_date_ever <= (index_date + months(7)) |
-          (dementia_first_date_ever > threshold_date &
-            dementia_first_date_ever <= (index_date + months(7)))
-            ),
-        FALSE
-      ),
-
       # Died / deregistered between threshold and index date
       exclude_died = coalesce(
         !is.na(date_of_death) & (date_of_death <= index_date),
         FALSE
       ),
-      exclude_died_index_sens = coalesce(
-        !is.na(date_of_death) & (date_of_death <= (index_date + months(7))),
-        FALSE
-      ),
       exclude_deregister = coalesce(
         !is.na(reg_end_date) & (reg_end_date <= index_date),
-        FALSE
-      ),
-      exclude_deregister_index_sens = coalesce(
-        !is.na(reg_end_date) & (reg_end_date <= (index_date + months(7))),
         FALSE
       ),
 
@@ -238,19 +219,6 @@ processing <- function(threshold_date, index_date, vaccine_name, threshold_year)
           dementia_exclude_bw_threshold_index |
           exclude_died |
           exclude_deregister |
-          exclude_not_mf_sex |
-          exclude_past_vax |
-          exclude_immunosuppressed |
-          exclude_missing_imd |
-          exclude_missing_region,
-        FALSE
-      ),
-      common_exclusions_w_dementia_index_sens = coalesce(
-        exclude_shingles |
-          dementia_exclude_before_threshold |
-          dementia_exclude_bw_threshold_index_sens |
-          exclude_died_index_sens |
-          exclude_deregister_index_sens |
           exclude_not_mf_sex |
           exclude_past_vax |
           exclude_immunosuppressed |
