@@ -7,24 +7,301 @@ actions:
   ## This file is created by create_project_actions.R 
   ## Edit and run create_project_actions.R to update the project.yaml 
   ## # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # 
-  
-  ## Generate dataset 
+  ## Generate datasets 
 
-  generate_dataset_shingrix_main:
-    run: ehrql:v1 generate-dataset analysis/dataset_definition.py --output output/shingrix/dataset_shingrix_main.arrow
-      --dummy-data-file analysis/dummy_data/dummy_dataset_shingrix.arrow -- --threshold_date 2023-09-01 
-      --min_dob 1948-09-01 --max_dob 1968-09-01 --vaccine_name shingrix
+  generate_dataset_shingrix_2023:
+    run: ehrql:v1 generate-dataset analysis/dataset_definition.py --output output/shingrix/dataset_shingrix_2023.arrow
+      --dummy-data-file analysis/dummy_data/dummy_dataset_shingrix.arrow -- --threshold_date
+      2023-09-01 --min_dob 1948-09-01 --max_dob 1968-09-01 --vaccine_name shingrix
     outputs:
       highly_sensitive:
-        data: output/shingrix/dataset_shingrix_main.arrow
+        data: output/shingrix/dataset_shingrix_2023.arrow
 
-  ## Check Shingrix coverage (no exclusions) 
+  ## Process dataset 
 
-  coverage_shingrix:
-    run: r:v2 analysis/shingrix/0_shingrix_coverage.R
+  process_shingrix:
+    run: r:v3 analysis/shingrix/0_shingrix_processing.R
     needs:
-    - generate_dataset_shingrix_main
+    - generate_dataset_shingrix_2023
+    outputs:
+      highly_sensitive:
+        processed_data: output/shingrix/processed/dataset_processed_shingrix_*.arrow
+
+  ## Flow chart 
+
+  flow_chart_shingrix:
+    run: r:v3 analysis/shingrix/1_shingrix_flow_chart.R
+    needs:
+    - process_shingrix
     outputs:
       moderately_sensitive:
-        csv: output/shingrix/coverage/*.csv
-        png: output/shingrix/coverage/*.png
+        flow_chart: output/shingrix/flow_chart/flow_chart_shingrix_*.csv
+
+  ## Descriptives 
+
+  descriptive_analysis_shingrix_2023:
+    run: r:v3 analysis/shingrix/2_shingrix_descriptives.R 2023
+    needs:
+    - process_shingrix
+    outputs:
+      moderately_sensitive:
+        txt: output/shingrix/descriptives/2023/*.txt
+        csv: output/shingrix/descriptives/2023/*.csv
+        png: output/shingrix/descriptives/2023/*.png
+
+  ## Define populations 
+
+  rd_populations_2023_general:
+    run: r:v3 analysis/shingrix/3_shingrix_rd_populations.R 2023 general
+    needs:
+    - process_shingrix
+    outputs:
+      highly_sensitive:
+        population: output/shingrix/populations/dataset_analysis_shingrix_2023_general.arrow
+
+  rd_populations_2023_aged63_68:
+    run: r:v3 analysis/shingrix/3_shingrix_rd_populations.R 2023 aged63_68
+    needs:
+    - process_shingrix
+    outputs:
+      highly_sensitive:
+        population: output/shingrix/populations/dataset_analysis_shingrix_2023_aged63_68.arrow
+
+  rd_populations_2023_aged64_67:
+    run: r:v3 analysis/shingrix/3_shingrix_rd_populations.R 2023 aged64_67
+    needs:
+    - process_shingrix
+    outputs:
+      highly_sensitive:
+        population: output/shingrix/populations/dataset_analysis_shingrix_2023_aged64_67.arrow
+
+  rd_populations_2023_reduced_excl:
+    run: r:v3 analysis/shingrix/3_shingrix_rd_populations.R 2023 reduced_excl
+    needs:
+    - process_shingrix
+    outputs:
+      highly_sensitive:
+        population: output/shingrix/populations/dataset_analysis_shingrix_2023_reduced_excl.arrow
+
+  rd_populations_2023_cogimp_no:
+    run: r:v3 analysis/shingrix/3_shingrix_rd_populations.R 2023 cogimp_no
+    needs:
+    - process_shingrix
+    outputs:
+      highly_sensitive:
+        population: output/shingrix/populations/dataset_analysis_shingrix_2023_cogimp_no.arrow
+
+  rd_populations_2023_cogimp_yes:
+    run: r:v3 analysis/shingrix/3_shingrix_rd_populations.R 2023 cogimp_yes
+    needs:
+    - process_shingrix
+    outputs:
+      highly_sensitive:
+        population: output/shingrix/populations/dataset_analysis_shingrix_2023_cogimp_yes.arrow
+
+  rd_populations_2023_men:
+    run: r:v3 analysis/shingrix/3_shingrix_rd_populations.R 2023 men
+    needs:
+    - process_shingrix
+    outputs:
+      highly_sensitive:
+        population: output/shingrix/populations/dataset_analysis_shingrix_2023_men.arrow
+
+  rd_populations_2023_women:
+    run: r:v3 analysis/shingrix/3_shingrix_rd_populations.R 2023 women
+    needs:
+    - process_shingrix
+    outputs:
+      highly_sensitive:
+        population: output/shingrix/populations/dataset_analysis_shingrix_2023_women.arrow
+
+  rd_populations_2023_thresholdm_no:
+    run: r:v3 analysis/shingrix/3_shingrix_rd_populations.R 2023 thresholdm_no
+    needs:
+    - process_shingrix
+    outputs:
+      highly_sensitive:
+        population: output/shingrix/populations/dataset_analysis_shingrix_2023_thresholdm_no.arrow
+
+  ## Determine MSE optimal bandwidth 
+
+  rd_msebw_shingrix:
+    run: r:v3 analysis/shingrix/4_shingrix_rd_msebw.R
+    needs:
+    - rd_populations_2023_general
+    outputs:
+      moderately_sensitive:
+        msebw: output/shingrix/setup/rd_msebw.csv
+
+  ## Run RD analyses 
+
+  rd_analysis_2023_alt_kernel:
+    run: r:v3 analysis/shingrix/5_shingrix_rd_analysis.R 2023 general alt_kernel
+    needs:
+    - rd_populations_2023_general
+    - rd_msebw_shingrix
+    outputs:
+      moderately_sensitive:
+        results: output/shingrix/results/rd_results_2023_alt_kernel.csv
+
+  rd_analysis_2023_alt_msebw:
+    run: r:v3 analysis/shingrix/5_shingrix_rd_analysis.R 2023 general alt_msebw
+    needs:
+    - rd_populations_2023_general
+    - rd_msebw_shingrix
+    outputs:
+      moderately_sensitive:
+        results: output/shingrix/results/rd_results_2023_alt_msebw.csv
+
+  rd_analysis_2023_alt_outcome:
+    run: r:v3 analysis/shingrix/5_shingrix_rd_analysis.R 2023 general alt_outcome
+    needs:
+    - rd_populations_2023_general
+    - rd_msebw_shingrix
+    outputs:
+      moderately_sensitive:
+        results: output/shingrix/results/rd_results_2023_alt_outcome.csv
+
+  rd_analysis_2023_alt_polynomial:
+    run: r:v3 analysis/shingrix/5_shingrix_rd_analysis.R 2023 general alt_polynomial
+    needs:
+    - rd_populations_2023_general
+    - rd_msebw_shingrix
+    outputs:
+      moderately_sensitive:
+        results: output/shingrix/results/rd_results_2023_alt_polynomial.csv
+
+  rd_analysis_2023_annual_fup:
+    run: r:v3 analysis/shingrix/5_shingrix_rd_analysis.R 2023 general annual_fup
+    needs:
+    - rd_populations_2023_general
+    - rd_msebw_shingrix
+    outputs:
+      moderately_sensitive:
+        results: output/shingrix/results/rd_results_2023_annual_fup.csv
+
+  rd_analysis_2023_fixed_bw_aged63_68:
+    run: r:v3 analysis/shingrix/5_shingrix_rd_analysis.R 2023 aged63_68 fixed_bw_aged63_68
+    needs:
+    - rd_populations_2023_aged63_68
+    - rd_msebw_shingrix
+    outputs:
+      moderately_sensitive:
+        results: output/shingrix/results/rd_results_2023_fixed_bw_aged63_68.csv
+
+  rd_analysis_2023_fixed_bw_aged_64_67:
+    run: r:v3 analysis/shingrix/5_shingrix_rd_analysis.R 2023 aged64_67 fixed_bw_aged_64_67
+    needs:
+    - rd_populations_2023_aged64_67
+    - rd_msebw_shingrix
+    outputs:
+      moderately_sensitive:
+        results: output/shingrix/results/rd_results_2023_fixed_bw_aged_64_67.csv
+
+  rd_analysis_2023_primary:
+    run: r:v3 analysis/shingrix/5_shingrix_rd_analysis.R 2023 general primary
+    needs:
+    - rd_populations_2023_general
+    - rd_msebw_shingrix
+    outputs:
+      moderately_sensitive:
+        results: output/shingrix/results/rd_results_2023_primary.csv
+
+  rd_analysis_2023_reduced_excl:
+    run: r:v3 analysis/shingrix/5_shingrix_rd_analysis.R 2023 reduced_excl reduced_excl
+    needs:
+    - rd_populations_2023_reduced_excl
+    - rd_msebw_shingrix
+    outputs:
+      moderately_sensitive:
+        results: output/shingrix/results/rd_results_2023_reduced_excl.csv
+
+  rd_analysis_2023_sub_cogimp_no:
+    run: r:v3 analysis/shingrix/5_shingrix_rd_analysis.R 2023 cogimp_no sub_cogimp_no
+    needs:
+    - rd_populations_2023_cogimp_no
+    - rd_msebw_shingrix
+    outputs:
+      moderately_sensitive:
+        results: output/shingrix/results/rd_results_2023_sub_cogimp_no.csv
+
+  rd_analysis_2023_sub_cogimp_yes:
+    run: r:v3 analysis/shingrix/5_shingrix_rd_analysis.R 2023 cogimp_yes sub_cogimp_yes
+    needs:
+    - rd_populations_2023_cogimp_yes
+    - rd_msebw_shingrix
+    outputs:
+      moderately_sensitive:
+        results: output/shingrix/results/rd_results_2023_sub_cogimp_yes.csv
+
+  rd_analysis_2023_sub_sex_men:
+    run: r:v3 analysis/shingrix/5_shingrix_rd_analysis.R 2023 men sub_sex_men
+    needs:
+    - rd_populations_2023_men
+    - rd_msebw_shingrix
+    outputs:
+      moderately_sensitive:
+        results: output/shingrix/results/rd_results_2023_sub_sex_men.csv
+
+  rd_analysis_2023_sub_sex_women:
+    run: r:v3 analysis/shingrix/5_shingrix_rd_analysis.R 2023 women sub_sex_women
+    needs:
+    - rd_populations_2023_women
+    - rd_msebw_shingrix
+    outputs:
+      moderately_sensitive:
+        results: output/shingrix/results/rd_results_2023_sub_sex_women.csv
+
+  rd_analysis_2023_thresholdm_no:
+    run: r:v3 analysis/shingrix/5_shingrix_rd_analysis.R 2023 thresholdm_no thresholdm_no
+    needs:
+    - rd_populations_2023_thresholdm_no
+    - rd_msebw_shingrix
+    outputs:
+      moderately_sensitive:
+        results: output/shingrix/results/rd_results_2023_thresholdm_no.csv
+
+  rd_analysis_2023_pre_outcome:
+    run: r:v3 analysis/shingrix/5_shingrix_rd_analysis.R 2023 general pre_outcome
+    needs:
+    - rd_populations_2023_general
+    - rd_msebw_shingrix
+    outputs:
+      moderately_sensitive:
+        results: output/shingrix/results/rd_results_2023_pre_outcome.csv
+
+  rd_analysis_2023_pre_outcome_reduced_excl:
+    run: r:v3 analysis/shingrix/5_shingrix_rd_analysis.R 2023 reduced_excl pre_outcome_reduced_excl
+    needs:
+    - rd_populations_2023_reduced_excl
+    - rd_msebw_shingrix
+    outputs:
+      moderately_sensitive:
+        results: output/shingrix/results/rd_results_2023_pre_outcome_reduced_excl.csv
+
+  ## Make output 
+
+  rd_output_shingrix:
+    run: r:v3 analysis/shingrix/6_shingrix_rd_output.R
+    needs:
+    - rd_analysis_2023_alt_kernel
+    - rd_analysis_2023_alt_msebw
+    - rd_analysis_2023_alt_outcome
+    - rd_analysis_2023_alt_polynomial
+    - rd_analysis_2023_annual_fup
+    - rd_analysis_2023_fixed_bw_aged63_68
+    - rd_analysis_2023_fixed_bw_aged_64_67
+    - rd_analysis_2023_primary
+    - rd_analysis_2023_reduced_excl
+    - rd_analysis_2023_sub_cogimp_no
+    - rd_analysis_2023_sub_cogimp_yes
+    - rd_analysis_2023_sub_sex_men
+    - rd_analysis_2023_sub_sex_women
+    - rd_analysis_2023_thresholdm_no
+    - rd_analysis_2023_pre_outcome
+    - rd_analysis_2023_pre_outcome_reduced_excl
+    outputs:
+      moderately_sensitive:
+        output: output/shingrix/output/rd_results.csv
+        output_rounded: output/shingrix/output/rd_results_rounded.csv
+
