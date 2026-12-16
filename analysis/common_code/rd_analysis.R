@@ -44,7 +44,7 @@ rd_analysis <- function(
   if (end == threshold) {
     data <- data |>
       dplyr::mutate(
-        dependent_binary = !is.na(.data[[dependent]]) &
+         dependent_binary = !is.na(.data[[dependent]]) &
           .data[[dependent]] <= threshold
       )
   } else {

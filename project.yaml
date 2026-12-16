@@ -99,6 +99,22 @@ actions:
       highly_sensitive:
         population: output/shingrix/populations/dataset_analysis_shingrix_2023_cogimp_yes.arrow
 
+  rd_populations_2023_zostavax_yes:
+    run: r:v3 analysis/shingrix/3_shingrix_rd_populations.R 2023 zostavax_yes
+    needs:
+    - process_shingrix
+    outputs:
+      highly_sensitive:
+        population: output/shingrix/populations/dataset_analysis_shingrix_2023_zostavax_yes.arrow
+
+  rd_populations_2023_zostavax_no:
+    run: r:v3 analysis/shingrix/3_shingrix_rd_populations.R 2023 zostavax_no
+    needs:
+    - process_shingrix
+    outputs:
+      highly_sensitive:
+        population: output/shingrix/populations/dataset_analysis_shingrix_2023_zostavax_no.arrow
+
   rd_populations_2023_men:
     run: r:v3 analysis/shingrix/3_shingrix_rd_populations.R 2023 men
     needs:
@@ -234,6 +250,24 @@ actions:
       moderately_sensitive:
         results: output/shingrix/results/rd_results_2023_sub_cogimp_yes.csv
 
+  rd_analysis_2023_sub_zostavax_yes:
+    run: r:v3 analysis/shingrix/5_shingrix_rd_analysis.R 2023 zostavax_yes sub_zostavax_yes
+    needs:
+    - rd_populations_2023_zostavax_yes
+    - rd_msebw_shingrix
+    outputs:
+      moderately_sensitive:
+        results: output/shingrix/results/rd_results_2023_sub_zostavax_yes.csv
+
+  rd_analysis_2023_sub_zostavax_no:
+    run: r:v3 analysis/shingrix/5_shingrix_rd_analysis.R 2023 zostavax_no sub_zostavax_no
+    needs:
+    - rd_populations_2023_zostavax_no
+    - rd_msebw_shingrix
+    outputs:
+      moderately_sensitive:
+        results: output/shingrix/results/rd_results_2023_sub_zostavax_no.csv
+
   rd_analysis_2023_sub_sex_men:
     run: r:v3 analysis/shingrix/5_shingrix_rd_analysis.R 2023 men sub_sex_men
     needs:
@@ -295,6 +329,8 @@ actions:
     - rd_analysis_2023_reduced_excl
     - rd_analysis_2023_sub_cogimp_no
     - rd_analysis_2023_sub_cogimp_yes
+    - rd_analysis_2023_sub_zostavax_yes
+    - rd_analysis_2023_sub_zostavax_no
     - rd_analysis_2023_sub_sex_men
     - rd_analysis_2023_sub_sex_women
     - rd_analysis_2023_thresholdm_no

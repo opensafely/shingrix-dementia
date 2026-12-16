@@ -49,6 +49,8 @@ assert_choice(
     "aged63_68",
     "women",
     "men",
+    "zostavax_yes",
+    "zostavax_no",
     "cogimp_yes",
     "cogimp_no",
     "thresholdm_no"
@@ -69,6 +71,8 @@ assert_choice(
     "fixed_bw_aged63_68",
     "sub_sex_women",
     "sub_sex_men",
+    "sub_zostavax_yes",
+    "sub_zostavax_no",
     "sub_cogimp_yes",
     "sub_cogimp_no",
     "thresholdm_no",
