@@ -246,6 +246,7 @@ write_csv(table_followup, fs::path(output_dir, "table_followup.csv"))
 # Check pre-index date discontinuities: report rate of event X by month of birth ----
 # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+check_discontinuity_pre(df_analysis, dob_threshold_date, threshold_date, "zostavax_before_threshold", "Prior Zostavax")
 check_discontinuity_pre(df_analysis, dob_threshold_date, threshold_date, "shingles_before_threshold", "Prior Shingles")
 check_discontinuity_pre(df_analysis, dob_threshold_date, threshold_date, "asthma_before_threshold", "Asthma")
 check_discontinuity_pre(df_analysis, dob_threshold_date, threshold_date, "afib_before_threshold", "Atrial fibrillation")
@@ -301,14 +302,14 @@ df_analysis |>
 # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
 if (threshold_year %in% c("2023")) {
-  # Cumulative uptake of Zostavax by age in months up to one year after the threshold date
-  cumulative_events(df_analysis |> filter(between(age, 65, 66)), "month_of_birth_fct", precision=7, start_date = threshold_date, index_date = threshold_date, 52*3, "shingrix_date_1", "Shingrix by month")
+  # Cumulative uptake of Shingrix by age in months up to one year after the threshold date
+  cumulative_events(df_analysis |> filter(between(age, 64, 65)), "month_of_birth_fct", precision=7, start_date = threshold_date, index_date = threshold_date, 52*3, "shingrix_date_1", "Shingrix by month")
 
-  # Cumulative uptake of Zostavax by eligibility (born either side of threshold date)
+  # Cumulative uptake of Shingrix by eligibility (born either side of threshold date)
   cumulative_events(df_analysis, "eligibility", precision=7, start_date = threshold_date, index_date = threshold_date, 52*3, "shingrix_date_1", "Shingrix")
 
   # Cumulative uptake of "shingles vaccine snomed code" by age in months up to one year after the threshold date
-  cumulative_events(df_analysis |> filter(between(age, 65, 66)), "month_of_birth_fct", precision=7, start_date = threshold_date, index_date = threshold_date, 52*3, "shvacgp_first_date_after", "Shingles vaccine snomed code by month")
+  cumulative_events(df_analysis |> filter(between(age, 64, 65)), "month_of_birth_fct", precision=7, start_date = threshold_date, index_date = threshold_date, 52*3, "shvacgp_first_date_after", "Shingles vaccine snomed code by month")
 
   # Cumulative uptake of "shingles vaccine snomed code" by eligibility (born either side of threshold date)
   cumulative_events(df_analysis, "eligibility", precision=7, start_date = threshold_date, index_date = threshold_date, 52*3, "shvacgp_first_date_after", "Shingles vaccine snomed code")
@@ -356,7 +357,7 @@ if (threshold_year == "2023") {
   cumulative_events(df_analysis |> filter(!obese_before_threshold), "eligibility", precision=7, start_date = threshold_date, index_date = index_date, 365, "obese_first_date_ever", "Obesity")
 }
 
-# Cumulative incidence of outcomes by month of birth, up to 7 years after threshold
+# Cumulative incidence of outcomes by month of birth, up to 3 years after threshold
 
 # zostavax - start follow up immeidately after threshold
 yearly_cumulative_incidence_by_dob(df_analysis, dob_threshold_date, threshold_date, threshold_date, time_horizon_years=3, "shingrix_date_1", "Shingrix")

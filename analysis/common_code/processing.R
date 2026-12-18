@@ -129,6 +129,10 @@ processing <- function(threshold_date, index_date, vaccine_name, threshold_year)
         neuralgia_last_date_before <= threshold_date,
         FALSE
       ),
+
+      zostavax_before_threshold = coalesce(
+        zostavax_date_1 <= threshold_date, FALSE
+      ),
     
       lrti_last_date_before = lrti_gp_last_date_before,
       lrti_before_threshold = coalesce(lrti_last_date_before <= threshold_date, FALSE),
@@ -181,7 +185,7 @@ processing <- function(threshold_date, index_date, vaccine_name, threshold_year)
       # Previous immunosuppression / vaccination
       exclude_immunosuppressed = coalesce(immunosupp_gp_any_before, FALSE),
       exclude_past_vax = coalesce(
-        zostavax_date_1 < threshold_date |
+       # zostavax_date_1 < threshold_date |
           shingrix_date_1 < threshold_date |
           shvacgp_first_date_ever < threshold_date,
         FALSE
