@@ -44,9 +44,8 @@ assert_choice(
   population_arg,
   c(
     "general",
-    "reduced_excl",
-    "aged64_67",
-    "aged63_68",
+    "aged63_66",
+    "aged62_67",
     "women",
     "men",
     "zostavax_yes",
@@ -66,9 +65,8 @@ assert_choice(
     "alt_msebw",
     "alt_polynomial",
     "annual_fup",
-    "reduced_excl",
-    "fixed_bw_aged64_67",
-    "fixed_bw_aged63_68",
+    "fixed_bw_aged63_66",
+    "fixed_bw_aged62_67",
     "sub_sex_women",
     "sub_sex_men",
     "sub_zostavax_yes",
@@ -76,8 +74,7 @@ assert_choice(
     "sub_cogimp_yes",
     "sub_cogimp_no",
     "thresholdm_no",
-    "pre_outcome",
-    "pre_outcome_reduced_excl"
+    "pre_outcome"
   )
 )
 
@@ -182,8 +179,8 @@ for (i in seq_len(nrow(analyses))) {
   } else if (grepl("fixed_bw", analysis_group_arg)) {
     bw <- case_match(
       analysis_group_arg,
-      "fixed_bw_aged64_67" ~ 12,
-      "fixed_bw_aged63_68" ~ 24,
+      "fixed_bw_aged63_66" ~ 12,
+      "fixed_bw_aged62_67" ~ 24,
       .default = NA_real_
     )
     h_left <- bw
@@ -193,11 +190,7 @@ for (i in seq_len(nrow(analyses))) {
   }
 
   ## Set design ----
-  if (analysis_group_arg == "reduced_excl") {
-    design <- "sharp"
-  } else {
-    design <- c("sharp", "fuzzy")
-  }
+  design <- c("sharp", "fuzzy")
 
   ## Run analysis ----
   rd <- rd_analysis(

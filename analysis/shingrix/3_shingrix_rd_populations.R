@@ -24,9 +24,8 @@ assert_choice(
   population,
   c(
     "general",
-    "reduced_excl",
-    "aged64_67",
-    "aged63_68",
+    "aged63_66",
+    "aged62_67",
     "women",
     "men",
     "zostavax_yes",
@@ -68,38 +67,32 @@ if (population == "general") {
     filter(common_exclusions_w_dementia == FALSE)
 }
 
-# Create population: reduced exclusions ----
-if (population == "reduced_excl") {
-  df_population <- df_processed |>
-    filter(common_exclusions_wo_dementia == FALSE)
-}
-
 # Create population: aged 64 to 67 ----
-if (population == "aged64_67") {
+if (population == "aged63_66") {
   df_population <- df_processed |>
     filter(common_exclusions_w_dementia == FALSE) |>
-    filter(age >= 64 & age <= 67)
+    filter(age >= 63 & age <= 66)
 }
 
 # Create population: aged 63 to 68 ----
-if (population == "aged63_68") {
+if (population == "aged62_67") {
   df_population <- df_processed |>
     filter(common_exclusions_w_dementia == FALSE) |>
-    filter(age >= 63 & age <= 68)
+    filter(age >= 62 & age <= 67)
 }
 
 # Create population: zostavax yes ----
 if (population == "zostavax_yes") {
   df_population <- df_processed |>
     filter(common_exclusions_w_dementia == FALSE) |>
-    filter(!is.na(zostavax_date_1) < threshold_date)
+    filter(zostavax_before_threshold == TRUE)
 }
 
 # Create population: zostavax no ----
 if (population == "zostavax_no") {
   df_population <- df_processed |>
     filter(common_exclusions_w_dementia == FALSE) |>
-    filter(is.na(zostavax_date_1) | (zostavax_date_1 >= threshold_date))
+    filter(zostavax_before_threshold == FALSE)
 }
 
 # Create population: women ----
