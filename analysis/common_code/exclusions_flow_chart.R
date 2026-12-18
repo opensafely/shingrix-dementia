@@ -4,7 +4,7 @@ library(arrow)
 library(fs)
 library(here)
 
-exclusion_flow_chart <- function(vaccine_name, threshold_year = "2023") {
+exclusion_flow_chart <- function(vaccine_name, threshold_year = "2013") {
 
   
   output_dir <- here("output", vaccine_name, "flow_chart")
@@ -50,33 +50,43 @@ exclusion_flow_chart <- function(vaccine_name, threshold_year = "2023") {
   # Initialise flow chart
   flow_chart <- tibble(
     step = "Full population",
-    excluded = NA_integer_,
     remaining = nrow(df)
   )
 
   # Apply exclusions sequentially
   for (variable in names(exclusions)) {
-    n_before <- nrow(df)
-
     df <- df %>%
       filter(!.data[[variable]])
 
     flow_chart <- add_row(
       flow_chart,
       step = exclusions[[variable]],
-      excluded = n_before - nrow(df),
       remaining = nrow(df)
     )
   }
 
   # Apply disclosure control
   flow_chart <- flow_chart %>%
-    mutate(
-      across(
-        c(excluded, remaining),
-        ~ sdc.rounding(replace_na(as.numeric(.x), 0), 5)
-      )
+  mutate(
+    remaining = sdc.rounding(replace_na(as.numeric(remaining), 0), 5),
+    excluded = lag(remaining) - remaining,
+
+    # Identify primary suppression
+    suppress = !is.na(excluded) & excluded < 8,
+
+    # Apply primary and secondary suppression
+    excluded = if_else(
+      suppress | lag(suppress, default = FALSE),
+      NA_real_,
+      excluded
+    ),
+    remaining = if_else(
+      suppress,
+      NA_real_,
+      remaining
     )
+  ) %>%
+  select(step, excluded, remaining)
 
   # Export flow chart
   write_csv(
